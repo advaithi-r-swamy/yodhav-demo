@@ -8,7 +8,6 @@ PAGES = [
     "Overview",
     "Emergency Mode",
     "Guardian Mode",
-    "Reporting Mode",
     "Safety & Privacy",
     "Pilot Plan",
 ]
@@ -55,7 +54,7 @@ SIDE_HELP = """
 """
 
 SIDE_STATUS = """
-<div class="side-status"><span class="dot on"></span> Prototype online &middot; v1.1</div>
+<div class="side-status"><span class="dot on"></span> Prototype online &middot; v1.2</div>
 """
 
 TICKER_ITEMS = [
@@ -63,7 +62,7 @@ TICKER_ITEMS = [
     "Safer communities",
     "10-second silent countdown",
     "SMS fallback without internet",
-    "Anonymous reporting",
+    "Guardian vibration and alarm",
     "Kerala Police &middot; Excise &middot; Vimukthi",
 ]
 

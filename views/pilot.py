@@ -16,8 +16,8 @@ STAKEHOLDERS = """
   <div class="mini">
     <div class="mi" style="color:#f8d792;">&#9878;</div>
     <h4>Excise Department</h4>
-    <p>Receives verified community reports and advises on the authorised reporting process.</p>
-    <span class="tag">Authorised reports</span>
+    <p>Advises on how guardian alerts should reach officers, and on the authorised response process.</p>
+    <span class="tag">Authorised response</span>
   </div>
   <div class="mini">
     <div class="mi" style="color:#8bf0e1;">&#10047;</div>
@@ -49,8 +49,8 @@ TIMELINE = """
     <div class="tstep">Phase 03 &middot; Test</div>
     <h4>Measure what matters</h4>
     <p>Test alert reliability, SMS delivery, privacy protections, reporting security and the
-    process for responding to reports &mdash; using real drills and supervised simulations.</p>
-    <div class="chips"><span class="pill blue">Alert reliability</span><span class="pill blue">SMS delivery</span><span class="pill blue">Privacy protections</span><span class="pill blue">Reporting security</span><span class="pill blue">Response process</span></div>
+    process for responding to alerts &mdash; using real drills and supervised simulations.</p>
+    <div class="chips"><span class="pill blue">Alert reliability</span><span class="pill blue">SMS delivery</span><span class="pill blue">Privacy protections</span><span class="pill blue">Guardian alarm &amp; vibration</span><span class="pill blue">Response process</span></div>
   </div>
   <div class="tl-item teal">
     <div class="tstep">Phase 04 &middot; Decide</div>
@@ -77,8 +77,8 @@ METRICS = (
     _metric("Alert reliability", 95, "target · alerts delivered", 0)
     + _metric("SMS fallback delivery", 90, "target · no-data scenarios", 1)
     + _metric("Privacy protections", 100, "required · consent before sharing", 2)
-    + _metric("Reporting security", 100, "required · authorised channels only", 3)
-    + _metric("Response process", 90, "target · reports acted on within SLA", 4)
+    + _metric("Guardian notices the alert", 90, "target · by vibration or alarm", 3)
+    + _metric("Response process", 90, "target · alerts acted on quickly", 4)
 )
 
 
@@ -126,9 +126,28 @@ def render() -> None:
             '<li><span class="ci">&#10003;</span><span>Supervised tests of the silent 10-second guard and the cancel / auto-send paths.</span></li>'
             '<li><span class="ci">&#10003;</span><span>SMS fallback checks in areas with weak mobile data.</span></li>'
             '<li><span class="ci">&#10003;</span><span>Privacy review of location and audio handling, and of any future camera feature.</span></li>'
-            '<li><span class="ci">&#10003;</span><span>Security review of the reporting channel and response process.</span></li>'
+            '<li><span class="ci">&#10003;</span><span>Guardian vibration and alarm tested in class, at night and on silent mode.</span></li>'
             "</ul></div>"
         )
+
+    ui.sec(
+        "Budget",
+        "A school-sized budget of about ₹5,500",
+        "The app is already built and tested on our own Android phones, so the money goes to the pilot itself.",
+        tone="gold",
+    )
+    st.html(
+        '<div class="glass" style="padding:0;overflow:hidden;"><table class="cmp">'
+        "<tr><th>What the fund is for</th><th>When</th><th>Amount</th></tr>"
+        "<tr><td>Our own Android phones for testing (in kind)</td><td>Throughout</td><td>₹0</td></tr>"
+        "<tr><td>Printed consent forms and approval letters</td><td>Month 1</td><td>₹1,200</td></tr>"
+        "<tr><td>SIM recharge, SMS credit and backup storage</td><td>Months 2–3</td><td>₹1,700</td></tr>"
+        "<tr><td>Survey sheets and awareness material</td><td>Months 4–5</td><td>₹1,000</td></tr>"
+        "<tr><td>Travel for pilot visits and agency meetings</td><td>Months 4–5</td><td>₹1,200</td></tr>"
+        "<tr><td>Contingency</td><td>Month 6</td><td>₹400</td></tr>"
+        '<tr><td><b>Total</b></td><td></td><td class="yes"><b>₹5,500</b></td></tr>'
+        "</table></div>"
+    )
 
     st.html(
         '<div class="cta">'
@@ -136,7 +155,7 @@ def render() -> None:
         '<div class="eyebrow" style="justify-content:center;color:#f8d792;">Conclusion</div>'
         '<div class="quote">&ldquo;Silent help. Safer communities.&rdquo;</div>'
         '<p>The Yodhav Smart Dual-Mode Safety System aims to connect immediate emergency support '
-        "with safer community reporting &mdash; so that asking for help is always possible, even when "
+        "with a trusted guardian who notices and responds &mdash; so that asking for help is always possible, even when "
         "speaking is not.</p>"
         "</div>"
     )
@@ -152,8 +171,8 @@ def render() -> None:
         )
     with c2:
         st.button(
-            "Try Reporting Mode",
+            "Try Guardian Mode",
             width="stretch",
             on_click=ui.go,
-            args=("Reporting Mode",),
+            args=("Guardian Mode",),
         )

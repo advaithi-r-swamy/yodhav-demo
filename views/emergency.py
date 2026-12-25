@@ -100,6 +100,7 @@ def _timeline(network: str, reply: str) -> list[tuple[str, str]]:
     if network == NETWORKS[0]:
         rows.append(("10 s", gps))
         rows.append(("10 s", "Alert SMS with Maps link sent to Guardian 1. Notification: “SMS sent to …”."))
+        rows.append(("on arrival", "Guardian's phone: three strong vibrations, and an optional loud alarm (up to 1 minute)."))
     elif network == NETWORKS[1]:
         rows.append(("10 s", gps))
         rows.append(("10 s", "SMS to Guardian 1 failed: no network service. Notification: “Retrying…”."))
@@ -113,7 +114,7 @@ def _timeline(network: str, reply: str) -> list[tuple[str, str]]:
     rows.append(("10 s", "8-second audio clip recorded and saved on the phone (not sent)."))
     if acked:
         rows.append(("on reply", "Guardian taps “I’m responding”. Their phone sends “YODHAV ACK”."))
-        rows.append(("on reply", "Your phone shows “Help is on the way”. Live updates and escalation stop."))
+        rows.append(("on reply", "Your phone gives one short, soft vibration (optional, no sound) and shows “Help is on the way”. Live updates and escalation stop."))
     else:
         rows.append(("60 s", "Live location update SMS to Guardian 1 (and every minute after)."))
         rows.append(("90 s", "No reply — urgent SMS to Guardian 2 (to Guardian 1 again if only one number is saved)."))
@@ -345,15 +346,22 @@ def render() -> None:
         'border-color:rgba(45,212,191,.4);color:#8bf0e1;">&#10003;</span> '
         'Tested on real phones</div>'
         '<p style="color:#93a3bd;font-size:.8rem;line-height:1.6;margin:0 0 .7rem;">'
-        'Samsung Galaxy F14 and M31, both on Android 14 &middot; 5&ndash;6 runs at different locations</p>'
+        'Samsung Galaxy F14 and M31, both on Android 14 &middot; 10 runs, every function worked in all of them (earlier build, v4)</p>'
         '<ul class="checklist do">'
-        '<li><span class="ci">&#10003;</span><span>Alert reached the guardian&rsquo;s phone every time</span></li>'
+        '<li><span class="ci">&#10003;</span><span>Alert SMS reached the guardian within 10 seconds in normal signal</span></li>'
+        '<li><span class="ci">&#10003;</span><span>Location 40&ndash;80 m from the true position</span></li>'
+        '<li><span class="ci">&#10003;</span><span>Cancel guard stopped the alert, from the app and the power button</span></li>'
+        '<li><span class="ci">&#10003;</span><span>Weak signal: the alert still arrived, 1&ndash;1.5 minutes late</span></li>'
+        '<li><span class="ci">&#10003;</span><span>Dual-SIM and single-SIM phones, 2 cases each</span></li>'
+        '<li><span class="ci">&#10003;</span><span>Moving vehicle: 3 journeys of 20&ndash;30 minutes, location updates received (a second alert was triggered after the 10-minute update window)</span></li>'
         '<li><span class="ci">&#10003;</span><span>SMS only, with no internet</span></li>'
         '<li><span class="ci">&#10003;</span><span>SIM failover: no-balance BSNL SIM fell back to a Jio SIM</span></li>'
         '<li><span class="ci">&#10003;</span><span>Dual-SIM phone with only one SIM active</span></li>'
         '<li><span class="ci">&#10003;</span><span>SIM the app was set to use switched off</span></li>'
         '<li><span class="ci">&#10003;</span><span>Guardian 2 alerted after 90 s without a reply</span></li>'
-        "</ul></div>"
+        "</ul>"
+        '<p style="color:#6d7f9b;font-size:.76rem;line-height:1.6;margin:.7rem 0 0;">'
+        "A functional test on two phones, not a statistical study. The pilot will measure timing, false alarms and reliability at scale.</p></div>"
     )
 
     setup_col, stage_col = st.columns([1.02, 0.98], gap="large")
@@ -493,7 +501,7 @@ def render() -> None:
         '<div class="mini"><div class="mi" style="color:#8bf0e1;">&#9654;</div>'
         "<h4>Arm, disarm, test</h4><p>&ldquo;Save and ARM&rdquo; starts a background service with a "
         "&ldquo;Yodhav is armed&rdquo; notification. DISARM stops it. &ldquo;Test: trigger now&rdquo; starts a "
-        "drill.</p></div>"
+        "drill; its alert is marked TEST. so the guardian&rsquo;s alarm stays quiet.</p></div>"
         '<div class="mini"><div class="mi" style="color:#f8d792;">&#127760;</div>'
         "<h4>Language and battery</h4><p>English / Malayalam switch on the home screen (Malayalam wording "
         "awaits a native-speaker review). Battery set to Unrestricted; Autostart on Xiaomi, Oppo and Vivo.</p></div>"
