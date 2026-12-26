@@ -48,7 +48,7 @@ TIMELINE = """
   <div class="tl-item">
     <div class="tstep">Phase 03 &middot; Test</div>
     <h4>Measure what matters</h4>
-    <p>Test alert reliability, SMS delivery, privacy protections, reporting security and the
+    <p>Test alert reliability, SMS delivery, privacy protections and the
     process for responding to alerts &mdash; using real drills and supervised simulations.</p>
     <div class="chips"><span class="pill blue">Alert reliability</span><span class="pill blue">SMS delivery</span><span class="pill blue">Privacy protections</span><span class="pill blue">Guardian alarm &amp; vibration</span><span class="pill blue">Response process</span></div>
   </div>

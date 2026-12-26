@@ -510,8 +510,9 @@ def render() -> None:
 
     st.html(
         '<p style="color:#6d7f9b;font-size:.76rem;line-height:1.6;margin:.7rem 0 0;">'
-        "Not in the current app: camera snapshots, a secret-letter or decoy-PIN trigger, and media upload. "
-        "These are planned for the pilot.</p>"
+        "Not in the current app: camera snapshots, a secret-letter or decoy-PIN trigger, media upload, sending over data or Wi-Fi when SMS fails, "
+        "and a nearby-phone relay. A smartwatch or ring heart-rate trigger is an exploratory idea: heart rate also rises with exercise and anxiety, "
+        "so it would only start the same 10-second cancel guard. These are planned for the pilot.</p>"
     )
 
     _remember_settings()
