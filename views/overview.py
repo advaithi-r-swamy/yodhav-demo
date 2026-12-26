@@ -202,6 +202,7 @@ CTA = """
 
 
 DEMO_VIDEO = Path(__file__).resolve().parent.parent / "Yodhav_Demo_Video_VO.mp4"
+STORY_VIDEO = Path(__file__).resolve().parent.parent / "Yodhav_Story_Video.mp4"
 
 
 def render() -> None:
@@ -228,15 +229,21 @@ def render() -> None:
     ui.ticker()
     st.html(STATS)
 
-    if DEMO_VIDEO.exists():
+    if DEMO_VIDEO.exists() or STORY_VIDEO.exists():
         ui.sec(
             "Watch the demo",
-            "How Yodhav works, in about 4 minutes",
-            "A narrated, cartoon-style walk-through, including how a guardian is alerted. The pages in the sidebar let you try the flow yourself.",
+            "Yodhav in a story, and how it works",
+            "A 77-second story, and a narrated, cartoon-style walk-through of about 4 minutes, including how a guardian is alerted. The pages in the sidebar let you try the flow yourself.",
         )
         _, middle, _ = st.columns([1, 3, 1])
         with middle:
-            st.video(str(DEMO_VIDEO))
+            tabs = st.tabs(["The story (77 s)", "How it works (4 min)"])
+            with tabs[0]:
+                if STORY_VIDEO.exists():
+                    st.video(str(STORY_VIDEO))
+            with tabs[1]:
+                if DEMO_VIDEO.exists():
+                    st.video(str(DEMO_VIDEO))
 
     ui.sec(
         "01 &mdash; The problem",

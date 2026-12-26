@@ -34,3 +34,4 @@ Free apps sleep after a few days without visitors: open the link before a presen
 - `views/` — one module per page (overview, emergency, guardian, safety, pilot; reporting is unused)
 - `Yodhav_Demo_Video_VO.mp4` — narrated, cartoon-style demo video shown on the Overview page (about 11 MB, 4 minutes; updated with the corrected 2024 and 2025 figures)
 - `.streamlit/config.toml` — dark theme (must stay at the repo root)
+- `Yodhav_Story_Video.mp4` — 77-second cartoon story (Asha and Meera) shown in the first tab of the video section on the Overview page (about 6 MB)
